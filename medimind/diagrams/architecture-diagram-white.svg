@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 920" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <style>
+      .bg       { fill:#ffffff; }
+      .title    { fill:#1a2230; font-size:26px; font-weight:800; }
+      .subtitle { fill:#7e8a9a; font-size:14px; }
+      .layer    { fill:#f6f8fa; stroke:#d4dae2; stroke-width:1.5; }
+      .layerlbl { fill:#5d6878; font-size:12px; font-weight:700; letter-spacing:1.6px; }
+      .node     { fill:#ffffff; stroke:#c2ccd6; stroke-width:1.4; }
+      .node-teal{ fill:#e9fbf5; stroke:#0f9c78; stroke-width:1.6; }
+      .node-pur { fill:#f1ecfe; stroke:#7c3aed; stroke-width:1.6; }
+      .node-blue{ fill:#e9f1fe; stroke:#2563eb; stroke-width:1.6; }
+      .node-amb { fill:#fef6e0; stroke:#d99a16; stroke-width:1.5; }
+      .node-red { fill:#fdecef; stroke:#dc3050; stroke-width:1.5; }
+      .nt       { fill:#1a2230; font-size:13.5px; font-weight:600; text-anchor:middle; }
+      .ns       { fill:#7e8a9a; font-size:11px; text-anchor:middle; }
+      .flow     { stroke:#9aa6b4; stroke-width:1.6; fill:none; }
+      .flow-ai  { stroke:#a988dd; stroke-width:1.6; fill:none; }
+      .flowlbl  { fill:#7e8a9a; font-size:10.5px; text-anchor:middle; }
+    </style>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#8893a2"/>
+    </marker>
+    <marker id="arrp" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#a988dd"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="920"/>
+  <text class="title" x="40" y="52">MediMind — System Architecture</text>
+  <text class="subtitle" x="40" y="76">High-level technical architecture · client · API · AI · data · external services</text>
+
+  <!-- CLIENT LAYER -->
+  <rect class="layer" x="40" y="100" width="1200" height="150" rx="12"/>
+  <text class="layerlbl" x="60" y="124">CLIENT LAYER  ·  HTML / CSS / JAVASCRIPT  (browser, mobile, desktop)</text>
+
+  <rect class="node-teal" x="70"  y="142" width="150" height="86" rx="10"/>
+  <text class="nt" x="145" y="178">Landing / Auth</text>
+  <text class="ns" x="145" y="198">Sign in · Sign up</text>
+
+  <rect class="node-teal" x="240" y="142" width="150" height="86" rx="10"/>
+  <text class="nt" x="315" y="178">Dashboard</text>
+  <text class="ns" x="315" y="198">Score · metrics</text>
+
+  <rect class="node-pur" x="410" y="142" width="170" height="86" rx="10"/>
+  <text class="nt" x="495" y="172">Symptom Chat /</text>
+  <text class="nt" x="495" y="190">Analysis</text>
+  <text class="ns" x="495" y="210">AI conversation</text>
+
+  <rect class="node-pur" x="600" y="142" width="150" height="86" rx="10"/>
+  <text class="nt" x="675" y="178">Voice Agent</text>
+  <text class="ns" x="675" y="198">EN / Urdu</text>
+
+  <rect class="node-blue" x="770" y="142" width="150" height="86" rx="10"/>
+  <text class="nt" x="845" y="172">Reports /</text>
+  <text class="nt" x="845" y="190">Medicine</text>
+  <text class="ns" x="845" y="210">Tracking</text>
+
+  <rect class="node-blue" x="940" y="142" width="150" height="86" rx="10"/>
+  <text class="nt" x="1015" y="172">Appointments /</text>
+  <text class="nt" x="1015" y="190">Doctors</text>
+  <text class="ns" x="1015" y="210">Booking</text>
+
+  <rect class="node-red" x="1108" y="142" width="112" height="86" rx="10"/>
+  <text class="nt" x="1164" y="178">Emergency</text>
+  <text class="ns" x="1164" y="198">SOS</text>
+
+  <line class="flow" x1="640" y1="250" x2="640" y2="296" marker-end="url(#arr)"/>
+  <text class="flowlbl" x="700" y="278">HTTPS / REST · JSON</text>
+
+  <!-- API LAYER -->
+  <rect class="layer" x="40" y="300" width="1200" height="160" rx="12"/>
+  <text class="layerlbl" x="60" y="324">APPLICATION / API LAYER  ·  backend services</text>
+
+  <rect class="node" x="70"  y="342" width="160" height="96" rx="10"/>
+  <text class="nt" x="150" y="380">API Gateway</text>
+  <text class="ns" x="150" y="400">Routing · rate limit</text>
+
+  <rect class="node" x="250" y="342" width="160" height="96" rx="10"/>
+  <text class="nt" x="330" y="380">Auth Service</text>
+  <text class="ns" x="330" y="400">JWT · OAuth/SSO</text>
+
+  <rect class="node" x="430" y="342" width="170" height="96" rx="10"/>
+  <text class="nt" x="515" y="372">Symptom &amp; Report</text>
+  <text class="nt" x="515" y="390">Service</text>
+  <text class="ns" x="515" y="410">Orchestrates AI</text>
+
+  <rect class="node" x="620" y="342" width="160" height="96" rx="10"/>
+  <text class="nt" x="700" y="372">Appointment</text>
+  <text class="nt" x="700" y="390">Service</text>
+  <text class="ns" x="700" y="410">Doctors · slots</text>
+
+  <rect class="node" x="800" y="342" width="160" height="96" rx="10"/>
+  <text class="nt" x="880" y="372">Medicine /</text>
+  <text class="nt" x="880" y="390">Reminder Service</text>
+  <text class="ns" x="880" y="410">Schedules</text>
+
+  <rect class="node" x="980" y="342" width="160" height="96" rx="10"/>
+  <text class="nt" x="1060" y="372">Notification &amp;</text>
+  <text class="nt" x="1060" y="390">SOS Service</text>
+  <text class="ns" x="1060" y="410">Alerts · location</text>
+
+  <line class="flow-ai" x1="400" y1="460" x2="320" y2="556" marker-end="url(#arrp)"/>
+  <text class="flowlbl" x="300" y="510" fill="#9a7fc8">prompt / response</text>
+  <line class="flow" x1="780" y1="460" x2="860" y2="556" marker-end="url(#arr)"/>
+  <text class="flowlbl" x="900" y="510">read / write</text>
+
+  <!-- AI LAYER -->
+  <rect class="layer" x="40" y="560" width="560" height="170" rx="12"/>
+  <text class="layerlbl" x="60" y="584">AI / INTELLIGENCE LAYER</text>
+
+  <rect class="node-pur" x="70"  y="602" width="160" height="100" rx="10"/>
+  <text class="nt" x="150" y="640">LLM Engine</text>
+  <text class="ns" x="150" y="660">Symptom reasoning</text>
+  <text class="ns" x="150" y="678">Report generation</text>
+
+  <rect class="node-pur" x="250" y="602" width="160" height="100" rx="10"/>
+  <text class="nt" x="330" y="634">Speech Services</text>
+  <text class="ns" x="330" y="654">STT · TTS</text>
+  <text class="ns" x="330" y="672">EN / Urdu</text>
+
+  <rect class="node-pur" x="430" y="602" width="150" height="100" rx="10"/>
+  <text class="nt" x="505" y="634">Medical</text>
+  <text class="nt" x="505" y="652">Knowledge Base</text>
+  <text class="ns" x="505" y="672">Conditions · rules</text>
+
+  <!-- DATA LAYER -->
+  <rect class="layer" x="620" y="560" width="620" height="170" rx="12"/>
+  <text class="layerlbl" x="640" y="584">DATA LAYER</text>
+
+  <g>
+    <path class="node-teal" d="M650,612 a40,12 0 0,0 80,0 v76 a40,12 0 0,1 -80,0 z"/>
+    <ellipse class="node-teal" cx="690" cy="612" rx="40" ry="12"/>
+    <text class="nt" x="690" y="648">Users &amp;</text>
+    <text class="nt" x="690" y="666">Profiles</text>
+  </g>
+  <g>
+    <path class="node-teal" d="M760,612 a40,12 0 0,0 80,0 v76 a40,12 0 0,1 -80,0 z"/>
+    <ellipse class="node-teal" cx="800" cy="612" rx="40" ry="12"/>
+    <text class="nt" x="800" y="648">Reports &amp;</text>
+    <text class="nt" x="800" y="666">History</text>
+  </g>
+  <g>
+    <path class="node-teal" d="M870,612 a40,12 0 0,0 80,0 v76 a40,12 0 0,1 -80,0 z"/>
+    <ellipse class="node-teal" cx="910" cy="612" rx="40" ry="12"/>
+    <text class="nt" x="910" y="648">Medicines &amp;</text>
+    <text class="nt" x="910" y="666">Schedules</text>
+  </g>
+  <g>
+    <path class="node-teal" d="M980,612 a40,12 0 0,0 80,0 v76 a40,12 0 0,1 -80,0 z"/>
+    <ellipse class="node-teal" cx="1020" cy="612" rx="40" ry="12"/>
+    <text class="nt" x="1020" y="648">Appointments</text>
+  </g>
+  <g>
+    <path class="node-amb" d="M1090,612 a40,12 0 0,0 80,0 v76 a40,12 0 0,1 -80,0 z"/>
+    <ellipse class="node-amb" cx="1130" cy="612" rx="40" ry="12"/>
+    <text class="nt" x="1130" y="648">Cache /</text>
+    <text class="nt" x="1130" y="666">Sessions</text>
+  </g>
+
+  <line class="flow" x1="1060" y1="460" x2="1060" y2="780" marker-end="url(#arr)"/>
+
+  <!-- EXTERNAL LAYER -->
+  <rect class="layer" x="40" y="782" width="1200" height="110" rx="12"/>
+  <text class="layerlbl" x="60" y="806">EXTERNAL / THIRD-PARTY SERVICES</text>
+
+  <rect class="node-blue" x="70"  y="822" width="150" height="56" rx="10"/>
+  <text class="nt" x="145" y="855">SMS / Push (Twilio)</text>
+
+  <rect class="node-blue" x="240" y="822" width="150" height="56" rx="10"/>
+  <text class="nt" x="315" y="855">Email Service</text>
+
+  <rect class="node-blue" x="410" y="822" width="160" height="56" rx="10"/>
+  <text class="nt" x="490" y="855">Geolocation / Maps</text>
+
+  <rect class="node-blue" x="590" y="822" width="160" height="56" rx="10"/>
+  <text class="nt" x="670" y="855">Payment Gateway</text>
+
+  <rect class="node-blue" x="770" y="822" width="170" height="56" rx="10"/>
+  <text class="nt" x="855" y="855">Video Call (WebRTC)</text>
+
+  <rect class="node-pur" x="960" y="822" width="200" height="56" rx="10"/>
+  <text class="nt" x="1060" y="848">LLM Provider API</text>
+  <text class="ns" x="1060" y="866">(Anthropic / OpenAI)</text>
+</svg>

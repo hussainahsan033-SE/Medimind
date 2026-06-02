@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <style>
+      .bg      { fill:#ffffff; }
+      .sysbox  { fill:#fafbfc; stroke:#d4dae2; stroke-width:2; }
+      .systitle{ fill:#5d6878; font-size:15px; font-weight:700; letter-spacing:1.5px; }
+      .uc      { fill:#e9fbf5; stroke:#0f9c78; stroke-width:1.6; }
+      .uc-ai   { fill:#f1ecfe; stroke:#7c3aed; stroke-width:1.6; }
+      .uc-care { fill:#e9f1fe; stroke:#2563eb; stroke-width:1.6; }
+      .uctext  { fill:#1a2230; font-size:13px; text-anchor:middle; }
+      .actor   { stroke:#0f9c78; stroke-width:2.2; fill:none; }
+      .actor-d { stroke:#2563eb; stroke-width:2.2; fill:none; }
+      .actor-a { stroke:#7c3aed; stroke-width:2.2; fill:none; }
+      .alabel  { fill:#1a2230; font-size:14px; font-weight:700; text-anchor:middle; }
+      .line    { stroke:#9aa6b4; stroke-width:1.2; fill:none; }
+      .line-ai { stroke:#b39ce0; stroke-width:1.2; fill:none; }
+      .line-d  { stroke:#9bb6e0; stroke-width:1.2; fill:none; }
+      .rel     { fill:#8893a2; font-size:10.5px; font-style:italic; text-anchor:middle; }
+      .reldash { stroke:#aab4c2; stroke-width:1.1; fill:none; stroke-dasharray:5 4; }
+      .title   { fill:#1a2230; font-size:26px; font-weight:800; }
+      .subtitle{ fill:#7e8a9a; font-size:14px; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1240" height="900"/>
+
+  <text class="title" x="40" y="52">MediMind — Use Case Diagram</text>
+  <text class="subtitle" x="40" y="76">AI-Powered Health Companion · actors and system interactions</text>
+
+  <!-- System boundary -->
+  <rect class="sysbox" x="370" y="110" width="500" height="730" rx="14"/>
+  <text class="systitle" x="620" y="138" text-anchor="middle">MEDIMIND SYSTEM</text>
+
+  <!-- PATIENT -->
+  <g transform="translate(120,300)">
+    <circle class="actor" cx="0" cy="0" r="16"/>
+    <line class="actor" x1="0" y1="16" x2="0" y2="58"/>
+    <line class="actor" x1="-26" y1="32" x2="26" y2="32"/>
+    <line class="actor" x1="0" y1="58" x2="-20" y2="92"/>
+    <line class="actor" x1="0" y1="58" x2="20" y2="92"/>
+    <text class="alabel" x="0" y="118">Patient /</text>
+    <text class="alabel" x="0" y="136">User</text>
+  </g>
+
+  <!-- DOCTOR -->
+  <g transform="translate(120,640)">
+    <circle class="actor-d" cx="0" cy="0" r="16"/>
+    <line class="actor-d" x1="0" y1="16" x2="0" y2="58"/>
+    <line class="actor-d" x1="-26" y1="32" x2="26" y2="32"/>
+    <line class="actor-d" x1="0" y1="58" x2="-20" y2="92"/>
+    <line class="actor-d" x1="0" y1="58" x2="20" y2="92"/>
+    <text class="alabel" x="0" y="118">Verified</text>
+    <text class="alabel" x="0" y="136">Doctor</text>
+  </g>
+
+  <!-- AI ENGINE -->
+  <g transform="translate(1120,360)">
+    <circle class="actor-a" cx="0" cy="0" r="16"/>
+    <line class="actor-a" x1="0" y1="16" x2="0" y2="58"/>
+    <line class="actor-a" x1="-26" y1="32" x2="26" y2="32"/>
+    <line class="actor-a" x1="0" y1="58" x2="-20" y2="92"/>
+    <line class="actor-a" x1="0" y1="58" x2="20" y2="92"/>
+    <text class="alabel" x="0" y="118">AI Engine</text>
+    <text class="alabel" x="0" y="136">(LLM)</text>
+  </g>
+
+  <!-- EMERGENCY -->
+  <g transform="translate(1120,660)">
+    <circle class="actor-d" cx="0" cy="0" r="16"/>
+    <line class="actor-d" x1="0" y1="16" x2="0" y2="58"/>
+    <line class="actor-d" x1="-26" y1="32" x2="26" y2="32"/>
+    <line class="actor-d" x1="0" y1="58" x2="-20" y2="92"/>
+    <line class="actor-d" x1="0" y1="58" x2="20" y2="92"/>
+    <text class="alabel" x="0" y="118">Emergency</text>
+    <text class="alabel" x="0" y="136">Contacts</text>
+  </g>
+
+  <!-- USE CASES -->
+  <ellipse class="uc" cx="500" cy="190" rx="92" ry="26"/>
+  <text class="uctext" x="500" y="195">Register / Sign In</text>
+
+  <ellipse class="uc" cx="740" cy="190" rx="92" ry="26"/>
+  <text class="uctext" x="740" y="195">Manage Profile</text>
+
+  <ellipse class="uc" cx="500" cy="260" rx="100" ry="26"/>
+  <text class="uctext" x="500" y="265">Chat Symptoms (AI)</text>
+
+  <ellipse class="uc" cx="740" cy="260" rx="100" ry="26"/>
+  <text class="uctext" x="740" y="265">Analyze Symptoms</text>
+
+  <ellipse class="uc-ai" cx="620" cy="330" rx="110" ry="26"/>
+  <text class="uctext" x="620" y="335">Use Voice Assistant</text>
+
+  <ellipse class="uc-ai" cx="620" cy="400" rx="120" ry="26"/>
+  <text class="uctext" x="620" y="405">Generate Health Report</text>
+
+  <ellipse class="uc-ai" cx="620" cy="470" rx="120" ry="26"/>
+  <text class="uctext" x="620" y="475">View Condition Breakdown</text>
+
+  <ellipse class="uc-care" cx="500" cy="540" rx="98" ry="26"/>
+  <text class="uctext" x="500" y="545">Book Appointment</text>
+
+  <ellipse class="uc-care" cx="740" cy="540" rx="92" ry="26"/>
+  <text class="uctext" x="740" y="545">Browse Doctors</text>
+
+  <ellipse class="uc-care" cx="500" cy="610" rx="98" ry="26"/>
+  <text class="uctext" x="500" y="615">Track Medicine</text>
+
+  <ellipse class="uc-care" cx="740" cy="610" rx="98" ry="26"/>
+  <text class="uctext" x="740" y="615">Set Dose Reminders</text>
+
+  <ellipse class="uc" cx="500" cy="680" rx="98" ry="26"/>
+  <text class="uctext" x="500" y="685">View Dashboard</text>
+
+  <ellipse class="uc" cx="740" cy="680" rx="98" ry="26"/>
+  <text class="uctext" x="740" y="685">Track Health Metrics</text>
+
+  <ellipse class="uc-care" cx="620" cy="775" rx="120" ry="28"/>
+  <text class="uctext" x="620" y="780">Activate Emergency SOS</text>
+
+  <!-- PATIENT links -->
+  <g class="line">
+    <line x1="148" y1="320" x2="412" y2="196"/>
+    <line x1="148" y1="322" x2="404" y2="258"/>
+    <line x1="152" y1="328" x2="514" y2="326"/>
+    <line x1="152" y1="332" x2="502" y2="396"/>
+    <line x1="150" y1="338" x2="404" y2="540"/>
+    <line x1="150" y1="345" x2="404" y2="608"/>
+    <line x1="150" y1="350" x2="404" y2="676"/>
+    <line x1="155" y1="358" x2="504" y2="760"/>
+  </g>
+
+  <!-- DOCTOR links -->
+  <g class="line-d">
+    <line x1="150" y1="650" x2="650" y2="545"/>
+    <line x1="152" y1="645" x2="404" y2="552"/>
+  </g>
+
+  <!-- AI ENGINE links -->
+  <g class="line-ai">
+    <line x1="1092" y1="375" x2="730" y2="262"/>
+    <line x1="1092" y1="378" x2="730" y2="330"/>
+    <line x1="1092" y1="382" x2="740" y2="400"/>
+    <line x1="1092" y1="388" x2="740" y2="470"/>
+    <line x1="1092" y1="372" x2="600" y2="260"/>
+  </g>
+
+  <!-- EMERGENCY links -->
+  <g class="line-d">
+    <line x1="1092" y1="678" x2="740" y2="775"/>
+  </g>
+
+  <!-- relationships -->
+  <line class="reldash" x1="560" y1="278" x2="600" y2="378"/>
+  <text class="rel" x="600" y="352" transform="rotate(-70 600 352)">«include»</text>
+  <line class="reldash" x1="700" y1="278" x2="640" y2="378"/>
+  <line class="reldash" x1="620" y1="426" x2="620" y2="444"/>
+  <text class="rel" x="690" y="437">«include»</text>
+  <line class="reldash" x1="560" y1="492" x2="510" y2="516"/>
+  <text class="rel" x="500" y="505">«extend»</text>
+  <line class="reldash" x1="600" y1="636" x2="560" y2="660"/>
+  <text class="rel" x="540" y="652">«include»</text>
+
+  <!-- Legend -->
+  <g transform="translate(40,120)">
+    <rect x="0" y="0" width="300" height="150" rx="10" fill="#fafbfc" stroke="#d4dae2"/>
+    <text x="16" y="26" fill="#5d6878" font-size="12" font-weight="700" letter-spacing="1">LEGEND</text>
+    <ellipse cx="28" cy="52" rx="14" ry="9" class="uc"/>
+    <text x="52" y="56" fill="#3a4757" font-size="12.5">Core feature</text>
+    <ellipse cx="28" cy="80" rx="14" ry="9" class="uc-ai"/>
+    <text x="52" y="84" fill="#3a4757" font-size="12.5">AI-driven feature</text>
+    <ellipse cx="28" cy="108" rx="14" ry="9" class="uc-care"/>
+    <text x="52" y="112" fill="#3a4757" font-size="12.5">Care / action feature</text>
+    <line x1="16" y1="132" x2="44" y2="132" class="reldash"/>
+    <text x="52" y="136" fill="#3a4757" font-size="12.5">«include» / «extend»</text>
+  </g>
+</svg>

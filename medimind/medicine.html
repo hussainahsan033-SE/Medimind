@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+
+      <div class="page-head">
+        <div class="ph-title">
+          <h2>My Medicines</h2>
+          <p>Active prescriptions for Ahsan Hashir Yahya</p>
+        </div>
+        <button class="btn btn-grad" style="margin-left:auto">+ Add Medicine</button>
+      </div>
+
+      <div class="med-tabs">
+        <span class="med-tab on">Active (3)</span>
+        <span class="med-tab">Past (12)</span>
+        <span class="med-tab">Reminders</span>
+      </div>
+
+      <div class="med-grid">
+        <!-- Paracetamol -->
+        <div class="med-card">
+          <div class="med-head">
+            <div class="mp violet">💊</div>
+            <div><b>Paracetamol</b><br><span>Pain &amp; Fever Relief</span></div>
+            <span class="tag-confirmed">Active</span>
+          </div>
+          <div class="med-meta">
+            <div><div class="lbl">Dosage</div><b>500 mg</b></div>
+            <div><div class="lbl">Frequency</div><b>Every 6 hrs</b></div>
+            <div><div class="lbl">Time</div><b>After meals</b></div>
+            <div><div class="lbl">Duration</div><b>5 days</b></div>
+          </div>
+          <div class="med-prog-lbl">Course progress · 60%</div>
+          <div class="prog"><span style="width:60%"></span></div>
+          <div class="med-actions">
+            <button class="btn btn-ghost">Skip</button>
+            <button class="btn btn-primary">✓ Mark Taken</button>
+          </div>
+        </div>
+
+        <!-- Vitamin D3 -->
+        <div class="med-card">
+          <div class="med-head">
+            <div class="mp amber">💊</div>
+            <div><b>Vitamin D3</b><br><span>Supplement</span></div>
+            <span class="tag-confirmed">Active</span>
+          </div>
+          <div class="med-meta">
+            <div><div class="lbl">Dosage</div><b>1000 IU</b></div>
+            <div><div class="lbl">Frequency</div><b>Once daily</b></div>
+            <div><div class="lbl">Time</div><b>Morning</b></div>
+            <div><div class="lbl">Duration</div><b>Ongoing</b></div>
+          </div>
+          <div class="med-prog-lbl">Course progress · 75%</div>
+          <div class="prog"><span style="width:75%"></span></div>
+          <div class="med-actions">
+            <button class="btn btn-ghost">Skip</button>
+            <button class="btn btn-primary">✓ Mark Taken</button>
+          </div>
+        </div>
+
+        <!-- Amoxicillin -->
+        <div class="med-card">
+          <div class="med-head">
+            <div class="mp teal">💊</div>
+            <div><b>Amoxicillin</b><br><span>Antibiotic</span></div>
+            <span class="tag-confirmed">Active</span>
+          </div>
+          <div class="med-meta">
+            <div><div class="lbl">Dosage</div><b>250 mg</b></div>
+            <div><div class="lbl">Frequency</div><b>3× daily</b></div>
+            <div><div class="lbl">Time</div><b>With water</b></div>
+            <div><div class="lbl">Duration</div><b>7 days</b></div>
+          </div>
+          <div class="med-prog-lbl">Course progress · 40%</div>
+          <div class="prog"><span style="width:40%"></span></div>
+          <div class="med-warn">⚠ Complete the full course</div>
+          <div class="med-actions">
+            <button class="btn btn-ghost">Skip</button>
+            <button class="btn btn-primary">✓ Mark Taken</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="card schedule">
+        <div style="display:flex;align-items:center;margin-bottom:8px">
+          <div class="card-title" style="margin-bottom:0"><span class="ico">🕒</span>Today's Schedule</div>
+          <span class="pill pill-muted" style="margin-left:auto">May 8, 2026</span>
+        </div>
+        <div class="sch-row">
+          <span class="sch-time">08:00</span><span class="sch-dot taken"></span>
+          <div class="sch-info"><b>Vitamin D3</b><br><span>1000 IU · Morning</span></div>
+          <span class="sch-status st-taken">Taken</span>
+        </div>
+        <div class="sch-row">
+          <span class="sch-time">12:00</span><span class="sch-dot taken"></span>
+          <div class="sch-info"><b>Paracetamol</b><br><span>500 mg · After lunch</span></div>
+          <span class="sch-status st-taken">Taken</span>
+        </div>
+        <div class="sch-row">
+          <span class="sch-time">14:00</span><span class="sch-dot due"></span>
+          <div class="sch-info"><b>Amoxicillin</b><br><span>250 mg · With water</span></div>
+          <span class="sch-status st-due">Due now</span>
+        </div>
+        <div class="sch-row">
+          <span class="sch-time">18:00</span><span class="sch-dot up"></span>
+          <div class="sch-info"><b>Paracetamol</b><br><span>500 mg · After dinner</span></div>
+          <span class="sch-status st-up">Upcoming</span>
+        </div>
+        <div class="sch-row">
+          <span class="sch-time">22:00</span><span class="sch-dot up"></span>
+          <div class="sch-info"><b>Amoxicillin</b><br><span>250 mg · Before bed</span></div>
+          <span class="sch-status st-up">Upcoming</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'medicine', title: 'Medicine', subtitle: 'Track prescriptions and daily doses', search: true });
+    document.querySelectorAll('.med-tab').forEach(t =>
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.med-tab').forEach(x => x.classList.remove('on'));
+        t.classList.add('on');
+      }));
+  </script>
+</body>
+</html>

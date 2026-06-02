@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* page-specific bits for About */
+    .about-hero { text-align: center; padding: 60px 0 30px; }
+    .about-hero h1 { font-size: 46px; font-weight: 800; letter-spacing: -1.5px; }
+    .about-hero h1 .grad { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .about-hero p { color: var(--text-2); font-size: 17px; max-width: 640px; margin: 18px auto 0; }
+
+    .about-section { max-width: 880px; margin: 0 auto; padding: 0 0 30px; }
+
+    /* mission */
+    .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin: 30px auto 50px; max-width: 980px; }
+    .mission .card h2 { font-size: 24px; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .mission .card p { color: var(--text-2); font-size: 15px; margin-bottom: 14px; }
+    .mission .card p:last-child { margin-bottom: 0; }
+    .mission-art { aspect-ratio: 1/1; border-radius: var(--radius-lg); background: var(--grad-auth); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .mission-art .mlogo { width: 96px; height: 96px; border-radius: 26px; background: rgba(255,255,255,0.18); display: grid; place-items: center; color: #fff; font-size: 52px; font-weight: 700; backdrop-filter: blur(6px); }
+    .mission-art .blob { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.12); }
+    .mission-art .b1 { width: 120px; height: 120px; top: -30px; right: -30px; }
+    .mission-art .b2 { width: 80px; height: 80px; bottom: 24px; left: 30px; }
+
+    /* big stats strip */
+    .stats-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; max-width: 980px; margin: 0 auto 60px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 18px; text-align: center; }
+    .stat-box b { font-size: 34px; font-weight: 800; background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; }
+    .stat-box span { color: var(--muted); font-size: 13.5px; }
+
+    /* values */
+    .values-head { text-align: center; margin-bottom: 28px; }
+    .values-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+    .values-head p { color: var(--text-2); margin-top: 10px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 980px; margin: 0 auto 60px; }
+    .value { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: transform .15s, border-color .15s; }
+    .value:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .value .vi { width: 48px; height: 48px; border-radius: 13px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 16px; font-size: 22px; }
+    .value h4 { font-size: 17px; } .value p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+    /* disclaimer */
+    .disclaimer { max-width: 980px; margin: 0 auto 60px; }
+    .disclaimer p { color: var(--text-2); font-size: 13.5px; }
+
+    .about-cta { text-align: center; padding: 20px 0 80px; }
+    .about-cta h2 { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+    .about-cta p { color: var(--text-2); margin: 12px 0 26px; }
+
+    @media (max-width: 860px) {
+      .mission { grid-template-columns: 1fr; }
+      .mission-art { aspect-ratio: 16/9; }
+      .stats-strip { grid-template-columns: repeat(2,1fr); }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .about-hero h1 { font-size: 30px; }
+      .about-hero p { font-size: 15px; }
+      .values-head h2, .about-cta h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing">
+    <!-- Nav (shared landing nav) -->
+    <nav class="lnav">
+      <a class="brand" href="index.html">
+        <div class="logo">+</div>
+        <div class="name">MediMind</div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="links" id="navLinks">
+        <a href="index.html#features">Features</a>
+        <a href="how-it-works.html">How it Works</a>
+        <a href="about.html">About</a>
+        <a class="signin" href="signin.html">Sign In</a>
+        <a class="btn btn-grad" href="signup.html">Get Started</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <span class="pill pill-accent">✦ About MediMind</span>
+      <h1>Healthcare that<br><span class="grad">understands you</span></h1>
+      <p>MediMind was built on a simple belief: everyone deserves clear, calm answers about their health — instantly, in their own language, without the anxiety of guessing.</p>
+    </section>
+
+    <!-- Mission -->
+    <section class="mission">
+      <div class="card">
+        <h2>Our Mission</h2>
+        <p>Millions of people face the same uncertainty every day: "Is this serious? Should I see a doctor? What is this even called?" Searching online often makes the worry worse, not better.</p>
+        <p>We created MediMind to replace that anxiety with clarity. By combining conversational AI with verified medical guidance, we help people understand their symptoms, take the right next step, and connect with real doctors when they need one.</p>
+      </div>
+      <div class="mission-art">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="mlogo">+</div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-strip">
+      <div class="stat-box"><b>50K+</b><span>Active Users</span></div>
+      <div class="stat-box"><b>200+</b><span>Verified Doctors</span></div>
+      <div class="stat-box"><b>98%</b><span>Accuracy Rate</span></div>
+      <div class="stat-box"><b>24/7</b><span>AI Support</span></div>
+    </section>
+
+    <!-- Values -->
+    <div class="values-head">
+      <h2>What we stand for</h2>
+      <p>The principles behind every feature we build.</p>
+    </div>
+    <section class="values-grid">
+      <div class="value">
+        <div class="vi">🔒</div>
+        <h4>Privacy First</h4>
+        <p>Your health story is yours. Data is encrypted and never sold — security is built in, not bolted on.</p>
+      </div>
+      <div class="value">
+        <div class="vi">🌐</div>
+        <h4>Accessible to All</h4>
+        <p>Speak naturally in English or Urdu, by voice or text. Good healthcare shouldn't depend on the words you know.</p>
+      </div>
+      <div class="value">
+        <div class="vi">🩺</div>
+        <h4>Human in the Loop</h4>
+        <p>AI guides you, but verified doctors are always one tap away. Technology supports care — it never replaces it.</p>
+      </div>
+      <div class="value">
+        <div class="vi">⚡</div>
+        <h4>Clarity, Instantly</h4>
+        <p>Structured reports with probability breakdowns and clear next steps — answers in seconds, not anxious hours.</p>
+      </div>
+      <div class="value">
+        <div class="vi">❤️</div>
+        <h4>Calm by Design</h4>
+        <p>A focused, distraction-free experience that lowers stress instead of adding to it.</p>
+      </div>
+      <div class="value">
+        <div class="vi">✓</div>
+        <h4>Trustworthy</h4>
+        <p>Guidance grounded in verified medical sources, with honest confidence levels and clear emergency advice.</p>
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="disclaimer">
+      <div class="card">
+        <p><b>A note on safety:</b> MediMind provides health information and AI-assisted guidance for educational purposes. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider with any questions about a medical condition, and call your local emergency number for urgent situations.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+      <h2>Join us on the journey</h2>
+      <p>Be part of the 50,000+ people taking control of their health with MediMind.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn btn-primary" href="signup.html">Start Free Trial →</a>
+        <a class="btn btn-ghost" href="how-it-works.html">See How It Works ▷</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const t = document.getElementById('navToggle');
+    const l = document.getElementById('navLinks');
+    t.addEventListener('click', () => l.classList.toggle('open'));
+  </script>
+</body>
+</html>

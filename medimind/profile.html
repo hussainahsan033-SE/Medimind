@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+      <div class="profile-grid">
+        <!-- LEFT: profile card -->
+        <div class="card profile-card">
+          <div class="profile-cover"></div>
+          <div class="profile-av">Y</div>
+          <h3>Yahya Hashir Ahsan</h3>
+          <div class="email">yahya@medimind.app</div>
+          <span class="pill pill-accent" style="margin-top:10px">✓ Verified Account</span>
+
+          <div class="profile-stats">
+            <div class="ps"><b>12</b><span>Reports</span></div>
+            <div class="ps"><b>5</b><span>Doctors</span></div>
+            <div class="ps"><b>87</b><span>Score</span></div>
+          </div>
+
+          <button class="btn btn-primary btn-block" style="margin-bottom:12px">Edit Profile</button>
+          <button class="btn btn-ghost btn-block" style="margin-bottom:12px">Download My Data</button>
+          <a class="btn btn-ghost btn-block" href="signin.html" style="color:var(--red)">Sign Out</a>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="grid">
+          <!-- Personal info -->
+          <div class="card">
+            <div class="card-title"><span class="ico">👤</span>Personal Information</div>
+            <div class="field-grid">
+              <div class="field"><div class="lbl">Full Name</div><input value="Yahya Hashir Ahsan"></div>
+              <div class="field"><div class="lbl">Email</div><input value="AHY@medimind.app"></div>
+              <div class="field"><div class="lbl">Phone</div><input value="+92 300 1234567"></div>
+              <div class="field"><div class="lbl">Date of Birth</div><input value="May 14, 2003"></div>
+              <div class="field"><div class="lbl">Gender</div><input value="Male"></div>
+              <div class="field"><div class="lbl">Blood Group</div><input value="O+"></div>
+            </div>
+          </div>
+
+          <!-- Medical info -->
+          <div class="card">
+            <div class="card-title"><span class="ico">🏥</span>Medical Information</div>
+            <div class="field-grid">
+              <div class="field"><div class="lbl">Height</div><input value="5'10&quot; (178 cm)"></div>
+              <div class="field"><div class="lbl">Weight</div><input value="72 kg"></div>
+              <div class="field"><div class="lbl">Allergies</div><input value="Peanuts, Pollen"></div>
+              <div class="field"><div class="lbl">Chronic Conditions</div><input value="None"></div>
+            </div>
+          </div>
+
+          <!-- Preferences -->
+          <div class="card">
+            <div class="card-title"><span class="ico">⚙</span>Preferences</div>
+            <div class="pref">
+              <div class="pi" style="background:rgba(245,200,75,0.15)">🔔</div>
+              <div><b>Push Notifications</b><br><span>Reminders for medicines and appointments</span></div>
+              <div class="toggle on"></div>
+            </div>
+            <div class="pref">
+              <div class="pi" style="background:rgba(79,142,247,0.15)">🌐</div>
+              <div><b>Language</b><br><span>Interface and AI · English (US)</span></div>
+              <div class="toggle on"></div>
+            </div>
+            <div class="pref">
+              <div class="pi" style="background:rgba(139,92,246,0.15)">🌙</div>
+              <div><b>Dark Mode</b><br><span>Always on for better focus</span></div>
+              <div class="toggle on"></div>
+            </div>
+            <div class="pref">
+              <div class="pi" style="background:rgba(240,85,109,0.15)">🔒</div>
+              <div><b>Two-Factor Authentication</b><br><span>Extra security for your account</span></div>
+              <div class="toggle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'profile', title: 'Profile & Settings', subtitle: 'Manage your account, preferences, and medical information' });
+  </script>
+</body>
+</html>

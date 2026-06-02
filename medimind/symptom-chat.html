@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symptom Chat — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+      <div class="chat-wrap">
+        <div class="chat-feed" id="feed">
+
+          <div class="msg ai">
+            <div class="ava">✦</div>
+            <div class="bubble">Hi Ahsan! I'm your MediMind AI assistant. Tell me what's bothering you today and I'll help figure out what's going on.</div>
+          </div>
+
+          <div class="msg user">
+            <div class="ava">A</div>
+            <div class="bubble">I've had a sore throat, mild fever and body aches since yesterday.</div>
+          </div>
+
+          <div class="msg ai">
+            <div class="ava">✦</div>
+            <div>
+              <div class="bubble">Thanks for sharing. A few quick questions: how high has your fever been, and do you have a cough or runny nose?</div>
+              <div class="chips">
+                <span class="chip on">~38.5°C fever</span>
+                <span class="chip">Dry cough</span>
+                <span class="chip">Runny nose</span>
+                <span class="chip">Headache</span>
+                <span class="chip">Fatigue</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg user">
+            <div class="ava">A</div>
+            <div class="bubble">Around 38.5°C, dry cough, and I feel really tired.</div>
+          </div>
+
+          <div class="msg ai">
+            <div class="ava">✦</div>
+            <div>
+              <div class="bubble">That combination fever, sore throat, dry cough and fatigue is most consistent with a viral upper-respiratory infection, likely influenza. I've prepared a full report.</div>
+              <div class="report-card">
+                <div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg></div>
+                <div>
+                  <b>Your AI Health Report is ready</b>
+                  <div class="sub">Influenza 82% · Common Cold 54% · COVID-19 28%</div>
+                </div>
+                <a class="btn btn-primary" href="reports.html">View Report →</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Input -->
+        <div class="chat-input">
+          <input id="chatBox" placeholder="Describe your symptoms...">
+          <button class="send" id="sendBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18"><path d="m4 12 16-7-7 16-2-7z"/></svg></button>
+          <button class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'symptom-chat', title: 'Symptom Chat', subtitle: 'AI-guided symptom conversation' });
+
+    // simple demo send
+    const feed = document.getElementById('feed');
+    const box = document.getElementById('chatBox');
+    function send() {
+      const text = box.value.trim();
+      if (!text) return;
+      feed.insertAdjacentHTML('beforeend',
+        `<div class="msg user"><div class="ava">A</div><div class="bubble">${text}</div></div>`);
+      box.value = '';
+      feed.scrollTop = feed.scrollHeight;
+      setTimeout(() => {
+        feed.insertAdjacentHTML('beforeend',
+          `<div class="msg ai"><div class="ava">✦</div><div class="bubble">Got it — I'm analyzing that now. (Demo response — wire this to your AI backend.)</div></div>`);
+        feed.scrollTop = feed.scrollHeight;
+      }, 600);
+    }
+    document.getElementById('sendBtn').addEventListener('click', send);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+    // chip toggles
+    document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => c.classList.toggle('on')));
+  </script>
+</body>
+</html>

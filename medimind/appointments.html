@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+      <h2 style="font-size:20px;margin-bottom:18px">Book an Appointment</h2>
+
+      <div class="field-label" style="letter-spacing:.8px;text-transform:uppercase;font-size:11px">Filter by specialty</div>
+      <div class="spec-filter">
+        <span class="dur on">All Doctors</span>
+        <span class="dur">Cardiologist</span>
+        <span class="dur">Dermatologist</span>
+        <span class="dur">General Physician</span>
+        <span class="dur">Neurologist</span>
+        <span class="dur">Pediatrician</span>
+      </div>
+
+      <div class="appt-grid">
+        <!-- Doctor list -->
+        <div>
+          <div class="field-label" style="letter-spacing:.8px;text-transform:uppercase;font-size:11px">Available Doctors (12)</div>
+          <div class="doc-item sel">
+            <div class="da">AK</div>
+            <div><b>Dr. Asim</b><div class="spec">Cardiologist</div><div class="stars">★ 4.9 · 12 yrs exp</div></div>
+            <div class="price"><b></b><span class="pill pill-accent">Selected</span></div>
+          </div>
+          <div class="doc-item">
+            <div class="da" style="color:var(--purple)">FA</div>
+            <div><b>Dr. Mariyum</b><div class="spec">General Physician</div><div class="stars">★ 4.8 · 8 yrs exp</div></div>
+            <div class="price"><b></b><button class="btn btn-ghost" style="padding:6px 14px">Select</button></div>
+          </div>
+          <div class="doc-item">
+            <div class="da" style="color:var(--blue)">HM</div>
+            <div><b>Dr. Umer</b><div class="spec">Dermatologist</div><div class="stars">★ 4.7 · 10 yrs exp</div></div>
+            <div class="price"><b></b><button class="btn btn-ghost" style="padding:6px 14px">Select</button></div>
+          </div>
+          <div class="doc-item">
+            <div class="da" style="color:var(--yellow)">YS</div>
+            <div><b>Dr. Aqeel</b><div class="spec">Neurologist</div><div class="stars">★ 4.9 · 15 yrs exp</div></div>
+            <div class="price"><b></b><button class="btn btn-ghost" style="padding:6px 14px">Select</button></div>
+          </div>
+        </div>
+
+        <!-- Booking panel -->
+        <div class="card">
+          <div class="doc-item" style="border:none;background:none;padding:0 0 16px;border-bottom:1px solid var(--border)">
+            <div class="da">AK</div>
+            <div><b>Dr. Khalid</b><div class="spec">Cardiologist · ★ 4.9 · 12 yrs</div></div>
+          </div>
+
+          <div class="field-label" style="margin-top:16px;letter-spacing:.8px;text-transform:uppercase;font-size:11px">Select date</div>
+          <div class="date-row">
+            <div class="date-cell"><span>Mon</span><b>12</b><span>May</span></div>
+            <div class="date-cell"><span>Tue</span><b>13</b><span>May</span></div>
+            <div class="date-cell on"><span>Wed</span><b>14</b><span>May</span></div>
+            <div class="date-cell"><span>Thu</span><b>15</b><span>May</span></div>
+            <div class="date-cell"><span>Fri</span><b>16</b><span>May</span></div>
+            <div class="date-cell"><span>Sat</span><b>17</b><span>May</span></div>
+            <div class="date-cell"><span>Sun</span><b>18</b><span>May</span></div>
+          </div>
+
+          <div class="field-label" style="letter-spacing:.8px;text-transform:uppercase;font-size:11px">Available time slots</div>
+          <div class="slots">
+            <span class="slot">09:00 AM</span>
+            <span class="slot off">10:30 AM</span>
+            <span class="slot">11:00 AM</span>
+            <span class="slot off">12:30 PM</span>
+            <span class="slot">02:00 PM</span>
+            <span class="slot on">03:30 PM</span>
+            <span class="slot">04:00 PM</span>
+            <span class="slot">05:30 PM</span>
+          </div>
+
+          <div class="field-label" style="letter-spacing:.8px;text-transform:uppercase;font-size:11px">Visit type</div>
+          <div class="visit-row">
+            <div class="visit on">
+              <div class="vi">📹</div>
+              <div><b>Video Call</b><br><span>From home</span></div>
+              <span class="price"></span>
+            </div>
+            <div class="visit">
+              <div class="vi">📍</div>
+              <div><b>In-clinic</b><br><span>Aga Khan Hospital</span></div>
+              <span class="price"></span>
+            </div>
+          </div>
+
+          <div class="field-label" style="letter-spacing:.8px;text-transform:uppercase;font-size:11px">Reason for visit</div>
+          <textarea class="notes" placeholder="Describe your symptoms or reason for the visit..."></textarea>
+
+          <p style="color:var(--muted);font-size:13px;margin:16px 0">Wed, May 14 · 03:30 PM · Video Call · Rs. 2,500</p>
+          <button class="btn btn-grad btn-block">Confirm Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'appointments', title: 'Appointments', subtitle: 'Book verified doctors — video or in-clinic' });
+
+    function group(sel, cls) {
+      document.querySelectorAll(sel).forEach(el =>
+        el.addEventListener('click', () => {
+          if (el.classList.contains('off')) return;
+          document.querySelectorAll(sel).forEach(x => x.classList.remove(cls));
+          el.classList.add(cls);
+        }));
+    }
+    group('.spec-filter .dur', 'on');
+    group('.date-cell', 'on');
+    group('.slots .slot', 'on');
+    group('.visit', 'on');
+  </script>
+</body>
+</html>

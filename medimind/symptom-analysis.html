@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symptom Analysis — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+      <div class="analysis-grid">
+        <!-- LEFT: form -->
+        <div class="card">
+          <div class="card-title">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18M7 14l3-3 3 3 5-6"/></svg></span>
+            Describe Your Symptoms
+          </div>
+
+          <div class="field-label">Selected symptoms</div>
+          <div class="sym-chips">
+            <span class="sym-chip">Sore throat <span class="x">✕</span></span>
+            <span class="sym-chip">Fever <span class="x">✕</span></span>
+            <span class="sym-chip">Body aches <span class="x">✕</span></span>
+            <span class="sym-chip">Fatigue <span class="x">✕</span></span>
+            <span class="sym-chip add-sym">+ Add symptom</span>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="field-label">Severity</div>
+            <div class="slider" id="slider">
+              <div class="fill" style="width:55%"></div>
+              <div class="knob" style="left:55%"></div>
+            </div>
+            <div class="slider-labels">
+              <span>Mild</span><span class="cur">Moderate</span><span>Severe</span>
+            </div>
+          </div>
+
+          <div class="field-label">Duration</div>
+          <div class="dur-row">
+            <span class="dur">Today</span>
+            <span class="dur on">1–2 days</span>
+            <span class="dur">3–7 days</span>
+            <span class="dur">1+ week</span>
+          </div>
+
+          <div class="field-label">Additional notes</div>
+          <textarea class="notes">Symptoms started yesterday evening, slightly worse at night.</textarea>
+
+          <a class="btn btn-primary btn-block" href="reports.html" style="margin-top:22px">Analyze Symptoms ✦</a>
+        </div>
+
+        <!-- RIGHT: body map + preview -->
+        <div class="grid">
+          <div class="card body-map">
+            <h3 style="font-size:16px">Body Map</h3>
+            <svg width="120" height="200" viewBox="0 0 120 200" fill="none">
+              <circle cx="60" cy="34" r="26" fill="#1d2736" stroke="#f5c84b" stroke-width="2.5"/>
+              <rect x="38" y="64" width="44" height="60" rx="12" fill="#1d2736"/>
+              <rect x="22" y="68" width="14" height="46" rx="7" fill="#1d2736"/>
+              <rect x="84" y="68" width="14" height="46" rx="7" fill="#1d2736"/>
+              <rect x="42" y="128" width="15" height="58" rx="7" fill="#1d2736"/>
+              <rect x="63" y="128" width="15" height="58" rx="7" fill="#1d2736"/>
+            </svg>
+            <div class="cap">Highlighted: head &amp; throat region</div>
+          </div>
+
+          <div class="card preview">
+            <span class="pill">✦ Live Preview</span>
+            <h4>Preliminary read</h4>
+            <p>Your inputs point toward a viral infection. Click Analyze for a full probability breakdown.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'symptom-analysis', title: 'Symptom Analysis', subtitle: 'Pinpoint symptoms and get an AI probability breakdown', search: true });
+
+    // remove a chip
+    document.querySelectorAll('.sym-chip .x').forEach(x =>
+      x.addEventListener('click', () => x.closest('.sym-chip').remove()));
+
+    // draggable-ish severity slider
+    const slider = document.getElementById('slider');
+    const fill = slider.querySelector('.fill');
+    const knob = slider.querySelector('.knob');
+    const cur = document.querySelector('.cur');
+    function setSeverity(e) {
+      const r = slider.getBoundingClientRect();
+      let p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      fill.style.width = knob.style.left = (p*100) + '%';
+      cur.textContent = p < .34 ? 'Mild' : p < .67 ? 'Moderate' : 'Severe';
+    }
+    slider.addEventListener('click', setSeverity);
+
+    document.querySelectorAll('.dur').forEach(d =>
+      d.addEventListener('click', () => {
+        document.querySelectorAll('.dur').forEach(x => x.classList.remove('on'));
+        d.classList.add('on');
+      }));
+  </script>
+</body>
+</html>

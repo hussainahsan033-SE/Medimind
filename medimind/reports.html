@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+
+      <div class="page-head">
+        <div class="ph-title">
+          <h2>AI Health Report</h2>
+          <p>Generated for Ahsan Hashir Yahya · May 8, 2026</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-ghost">⤓ Download</button>
+          <button class="btn btn-grad">⤴ Share</button>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <!-- LEFT -->
+        <div class="grid">
+          <div class="report-hero">
+            <div class="rh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="26"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg></div>
+            <div>
+              <h2>Likely Viral Infection</h2>
+              <p>Based on 4 symptoms over 1–2 days · AI confidence high</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span class="ico" style="background:rgba(245,200,75,0.15);color:var(--yellow)">⚠</span>
+              Severity Assessment
+            </div>
+            <div class="sev-row">
+              <div class="sev-badge">M</div>
+              <div>
+                <b style="font-size:16px;color:var(--yellow)">Moderate</b>
+                <div style="color:var(--muted);font-size:13px">Manageable at home, but monitor closely.</div>
+              </div>
+              <div class="sev-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:18px">Possible Conditions</h3>
+            <div class="cond">
+              <div class="cond-top"><span>Influenza (Flu)</span><span class="cond-pct" style="color:var(--accent)">82%</span></div>
+              <div class="bar"><span style="width:82%;background:var(--accent)"></span></div>
+            </div>
+            <div class="cond">
+              <div class="cond-top"><span>Common Cold</span><span class="cond-pct" style="color:var(--yellow)">54%</span></div>
+              <div class="bar"><span style="width:54%;background:var(--yellow)"></span></div>
+            </div>
+            <div class="cond">
+              <div class="cond-top"><span>COVID-19</span><span class="cond-pct" style="color:var(--blue)">28%</span></div>
+              <div class="bar"><span style="width:28%;background:var(--blue)"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="grid">
+          <div class="card">
+            <div class="card-title"><span class="ico">✓</span>Recommended Actions</div>
+            <div class="action"><div class="ai">💧</div><div><b>Stay hydrated</b><br><span>Drink 8–10 glasses of fluids daily.</span></div></div>
+            <div class="action"><div class="ai">🌙</div><div><b>Rest well</b><br><span>Aim for 8+ hours of sleep.</span></div></div>
+            <div class="action"><div class="ai">💊</div><div><b>OTC relief</b><br><span>Paracetamol for fever &amp; aches.</span></div></div>
+            <div class="action"><div class="ai">❤</div><div><b>Monitor temperature</b><br><span>Check every 4–6 hours.</span></div></div>
+            <div class="action"><div class="ai">⚠</div><div><b>Isolate</b><br><span>Limit contact to avoid spreading.</span></div></div>
+          </div>
+
+          <div class="card specialist">
+            <div class="card-title"><span class="ico">👨‍⚕️</span>Need a Specialist?</div>
+            <p style="color:var(--text-2);font-size:13.5px;margin-bottom:16px">If symptoms persist beyond 3 days, book a consultation with a verified doctor.</p>
+            <a class="btn btn-primary btn-block" href="appointments.html">Book Consultation →</a>
+          </div>
+
+          <div class="card er">
+            <div class="card-title"><span class="ico" style="background:var(--red-soft);color:var(--red)">⚠</span>When to Seek ER</div>
+            <p style="color:var(--text-2);font-size:13.5px">Go to emergency for difficulty breathing, chest pain, fever above 39.5°C, or confusion.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'reports', title: 'Reports', subtitle: 'Your AI-generated health reports', search: true });
+  </script>
+</body>
+</html>

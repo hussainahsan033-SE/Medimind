@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+
+      <div class="field-label" style="letter-spacing:.8px;text-transform:uppercase;font-size:11px">Filter by specialty</div>
+      <div class="spec-filter">
+        <span class="dur on">All</span>
+        <span class="dur">Cardiologist</span>
+        <span class="dur">Dermatologist</span>
+        <span class="dur">General Physician</span>
+        <span class="dur">Neurologist</span>
+        <span class="dur">Pediatrician</span>
+      </div>
+
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <div class="dav" style="background:linear-gradient(135deg,#13b890,#0d8f72)">AK</div>
+          <h4>Dr. Ahmed Khan</h4><div class="spec">Cardiologist</div>
+          <div class="meta"><span class="yellow">★ 4.9</span><span>12 yrs exp</span></div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:14px">Rs. 2,500</div>
+          <a class="btn btn-primary btn-block" href="appointments.html">Book Now</a>
+        </div>
+        <div class="doctor-card">
+          <div class="dav" style="background:linear-gradient(135deg,#7c5cf0,#5b3fd0)">FA</div>
+          <h4>Dr. Fatima Ali</h4><div class="spec">General Physician</div>
+          <div class="meta"><span class="yellow">★ 4.8</span><span>8 yrs exp</span></div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:14px">Rs. 1,500</div>
+          <a class="btn btn-primary btn-block" href="appointments.html">Book Now</a>
+        </div>
+        <div class="doctor-card">
+          <div class="dav" style="background:linear-gradient(135deg,#4f8ef7,#3567d6)">HM</div>
+          <h4>Dr. Hashir Malik</h4><div class="spec">Dermatologist</div>
+          <div class="meta"><span class="yellow">★ 4.7</span><span>10 yrs exp</span></div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:14px">Rs. 2,000</div>
+          <a class="btn btn-primary btn-block" href="appointments.html">Book Now</a>
+        </div>
+        <div class="doctor-card">
+          <div class="dav" style="background:linear-gradient(135deg,#f5b54b,#e0902a)">YS</div>
+          <h4>Dr. Yahya Siddiqui</h4><div class="spec">Neurologist</div>
+          <div class="meta"><span class="yellow">★ 4.9</span><span>15 yrs exp</span></div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:14px">Rs. 3,000</div>
+          <a class="btn btn-primary btn-block" href="appointments.html">Book Now</a>
+        </div>
+        <div class="doctor-card">
+          <div class="dav" style="background:linear-gradient(135deg,#f06a8a,#d44a6c)">SK</div>
+          <h4>Dr. Sara Kamal</h4><div class="spec">Pediatrician</div>
+          <div class="meta"><span class="yellow">★ 4.9</span><span>9 yrs exp</span></div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:14px">Rs. 1,800</div>
+          <a class="btn btn-primary btn-block" href="appointments.html">Book Now</a>
+        </div>
+        <div class="doctor-card">
+          <div class="dav" style="background:linear-gradient(135deg,#22d3ee,#0e9cb8)">RA</div>
+          <h4>Dr. Rohan Ahmed</h4><div class="spec">Cardiologist</div>
+          <div class="meta"><span class="yellow">★ 4.6</span><span>7 yrs exp</span></div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:14px">Rs. 2,200</div>
+          <a class="btn btn-primary btn-block" href="appointments.html">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'doctors', title: 'Doctors', subtitle: 'Browse and book verified specialists', search: true });
+    document.querySelectorAll('.spec-filter .dur').forEach(d =>
+      d.addEventListener('click', () => {
+        document.querySelectorAll('.spec-filter .dur').forEach(x => x.classList.remove('on'));
+        d.classList.add('on');
+      }));
+  </script>
+</body>
+</html>

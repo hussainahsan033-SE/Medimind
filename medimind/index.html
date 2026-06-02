@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediMind — AI-Powered Health Companion</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="landing">
+    <!-- Nav -->
+    <nav class="lnav">
+      <a class="brand" href="index.html">
+        <div class="logo">+</div>
+        <div class="name">MediMind</div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="how-it-works.html">How it Works</a>
+        <a href="about.html">About</a>
+        <a class="signin" href="signin.html">Sign In</a>
+        <a class="btn btn-grad" href="signup.html">Get Started</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <span class="pill pill-accent">✦ AI-Powered Health Companion</span>
+      <h1>Smart Healthcare<br><span class="grad">Reimagined for You</span></h1>
+      <p>MediMind analyzes your symptoms with AI, connects you to verified doctors, tracks your medicines, and keeps your whole health story in one secure place.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="signup.html">Start Free Trial →</a>
+        <a class="btn btn-ghost" href="how-it-works.html">See How It Works ▷</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><b>50K+</b><span>Active Users</span></div>
+        <div class="hs"><b>200+</b><span>Verified Doctors</span></div>
+        <div class="hs"><b>98%</b><span>Accuracy Rate</span></div>
+        <div class="hs"><b>24/7</b><span>AI Support</span></div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="feat-grid" id="features">
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></div>
+        <h4>AI Symptom Chat</h4>
+        <p>Describe how you feel in plain language; the AI asks the right follow-ups.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22"><path d="M3 3v18h18M7 14l3-3 3 3 5-6"/></svg></div>
+        <h4>Symptom Analysis</h4>
+        <p>Pinpoint symptoms and get a structured probability breakdown in seconds.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h4>AI Voice Agent</h4>
+        <p>Speak naturally in your own language — real-time voice assistant.</p>
+      </div>
+    </section>
+  </div>
+  <script>
+    const t = document.getElementById('navToggle');
+    const l = document.getElementById('navLinks');
+    t.addEventListener('click', () => l.classList.toggle('open'));
+  </script>
+</body>
+</html>

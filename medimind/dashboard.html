@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — MediMind</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="page">
+
+      <!-- Emergency SOS banner -->
+      <div class="sos-banner">
+        <div class="sos-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg></div>
+        <div>
+          <h3>Emergency SOS</h3>
+          <p>Tap to alert your emergency contacts and share live location instantly.</p>
+        </div>
+        <a class="btn btn-danger" href="emergency.html">Activate SOS</a>
+      </div>
+
+      <div class="dash-grid">
+        <!-- LEFT -->
+        <div>
+          <!-- Quick actions -->
+          <div class="quick-grid">
+            <a class="quick" href="symptom-chat.html">
+              <div class="qi teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></div>
+              <h4>AI Symptom Check</h4><p>Describe symptoms</p>
+            </a>
+            <a class="quick" href="voice-assistant.html">
+              <div class="qi purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+              <h4>Voice Agent</h4><p>Speak to AI in your language</p>
+            </a>
+            <a class="quick" href="medicine.html">
+              <div class="qi pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="18" height="9" rx="4.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5 15.5 15.5"/></svg></div>
+              <h4>Medicine</h4><p>Track your prescriptions</p>
+            </a>
+            <a class="quick" href="appointments.html">
+              <div class="qi blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+              <h4>Book Doctor</h4><p>Find verified specialists</p>
+            </a>
+          </div>
+
+          <!-- Upcoming appointments -->
+          <div class="section-head">
+            <h3>Upcoming Appointments</h3>
+            <a href="appointments.html">View all →</a>
+          </div>
+          <div class="appt-row">
+            <div class="appt">
+              <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+              <div class="info">
+                <b>Dr. Ahmed Khan</b>
+                <div class="spec">Cardiologist</div>
+                <div class="when">🕒 Today, 3:30 PM · Video Call</div>
+              </div>
+              <span class="tag-confirmed">Confirmed</span>
+            </div>
+            <div class="appt">
+              <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+              <div class="info">
+                <b>Dr. Fatima Ali</b>
+                <div class="spec">General Physician</div>
+                <div class="when">🕒 Tomorrow, 11:00 AM · In-clinic</div>
+              </div>
+              <span class="tag-confirmed">Confirmed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="grid">
+          <!-- Health score -->
+          <div class="card score-ring">
+            <div class="ring">
+              <svg width="150" height="150">
+                <circle class="ring-bg" cx="75" cy="75" r="64"></circle>
+                <circle class="ring-fg" cx="75" cy="75" r="64"
+                  stroke-dasharray="402" stroke-dashoffset="52"></circle>
+              </svg>
+              <div class="ring-num"><b>87</b><span>/100</span></div>
+            </div>
+            <h3>Health Score</h3>
+            <p style="color:var(--muted);font-size:13px;margin-top:6px">You're doing great, Ahsan! Keep up the good habits this week.</p>
+          </div>
+
+          <!-- Today's metrics -->
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:6px">Today's Metrics</h3>
+            <div class="metric">
+              <div class="mi" style="color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9z"/></svg></div>
+              <div class="ml"><span>Heart Rate</span><b>72 bpm</b></div>
+              <div class="delta up">+2%</div>
+            </div>
+            <div class="metric">
+              <div class="mi" style="color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18 9 8l4 5 3-4 4 7"/></svg></div>
+              <div class="ml"><span>Steps</span><b>8,432 / 10k</b></div>
+              <div class="delta up">+12%</div>
+            </div>
+            <div class="metric">
+              <div class="mi" style="color:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+              <div class="ml"><span>Sleep</span><b>7.2 hrs</b></div>
+              <div class="delta down">-5%</div>
+            </div>
+            <div class="metric">
+              <div class="mi" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div>
+              <div class="ml"><span>Water</span><b>5 / 8 glasses</b></div>
+              <div class="delta neutral">62%</div>
+            </div>
+          </div>
+
+          <!-- AI insight -->
+          <div class="card insight">
+            <span class="pill">✦ AI Insight</span>
+            <h3>Stay Hydrated Today</h3>
+            <p>Based on your activity and sleep, drink at least 3 more glasses of water today for optimal recovery.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    MediMind.shell({ active: 'dashboard', title: 'Good morning, Ahsan', subtitle: "Here's what's happening with your health today", search: true });
+  </script>
+</body>
+</html>
